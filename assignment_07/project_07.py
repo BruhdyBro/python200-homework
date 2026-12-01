@@ -133,7 +133,6 @@ def get_top_n_countries(column: str, year: int, n: int = 5) -> dict:
     sorted_df = filtered_df.sort_values(by=column, ascending=False)
 
     answer = []
-    answer = []
 
     for _, row in sorted_df.head(n).iterrows():
         answer.append({"country": row["country"], column: row[column]})

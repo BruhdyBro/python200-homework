@@ -200,6 +200,7 @@ def run_agent(user_prompt: str) -> str:
         print("Agentic mode engaged...")
         for tool_call in first_message.tool_calls:
             function_name = tool_call.function.name
+            function_args = None
             # In this example we have 2 tools: get_current_time and celsius_to_fahrenheit
             if function_name == 'get_current_time':
                 tool_result = get_current_time()
@@ -800,6 +801,7 @@ TOOLS = [
     summarize_columns,
     describe_column,
     plot_data,
+    compute_correlation,
 ]
 
 print(compute_correlation.description)
