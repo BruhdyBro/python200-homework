@@ -856,9 +856,11 @@ code_agent = CodeAgent(
 prompt = "Load bike_commute.csv. Plot avg_heart_rate vs duration_min as a scatter plot with green dots."
 
 response_tool = tool_agent.run(prompt)
+print(response_tool)
 print()
 print("-="*20 + "-\n")
 response_code = code_agent.run(prompt, additional_args={"csv_manager": csv_manager})
+print(response_code)
 
 """
 1. Each agent produced a scatterplot of avg_heart_rate vs duration_min, however the code agent was able to enhance the 
