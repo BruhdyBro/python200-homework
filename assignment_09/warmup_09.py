@@ -44,7 +44,7 @@ A:  RLS allows you to define specific access policies for each table created on 
 
 # -=-=- Supabase-py CRUD -=-=-
 # Q1
-from datetime import date
+from datetime import date, timedelta
 
 def insert_test_record(supabase):
     record = {
@@ -76,8 +76,12 @@ def get_records_by_date_range(supabase, start, end):
 
     return response.data
 
+# Get 1 week before/after today
+today = date.today()
+next_week = today + timedelta(weeks=1)
+last_week = today - timedelta(weeks=1)
 
-date_range = get_records_by_date_range(supabase_client, "2026-12-12", "2026-12-30")
+date_range = get_records_by_date_range(supabase_client, last_week.isoformat(), next_week.isoformat())
 for day in date_range:
     print(day)
 print()

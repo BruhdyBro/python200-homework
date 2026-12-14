@@ -19,5 +19,5 @@ Q:  Is the row count exactly what you expected for one year of daily data? Is th
 
 A:  Yes, the row count is correct for a full year worth of data that is not on a leap year. The only thing that wasn't expected
     was having the Python script return '2023-11-15' as the latest date because the data was not sorted by the primary key like it
-    is default on Supabase.
+    is default on Supabase. This was fixed by sorting by date.
 */
