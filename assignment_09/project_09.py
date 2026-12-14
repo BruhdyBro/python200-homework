@@ -53,6 +53,14 @@ for i in range(len(data["time"])):
         }
 
     records.append(record) # add to end of record list
+print("-=-=- Records List Info -=-=-")
+print(records[0])
+print(records[-1])
+print()
+print("Length of Records List:", len(records))
+print()
+# You should expect 365 records for a full year, one for each day and it not being a leap year.
+# The list has 365 entries
 
 
 
@@ -60,16 +68,16 @@ for i in range(len(data["time"])):
 
 # -=-=- Step 3: Load -=-=-
 def get_client():
-    try:
-        load_dotenv()
+    
+    load_dotenv()
 
-        SUPBASE_URL = os.getenv("SUPABASE_URL")
-        SUPBASE_KEY = os.getenv("SUPABASE_KEY")
+    SUPABASE_URL = os.getenv("SUPABASE_URL")
+    SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
-    except:
+    if not SUPABASE_URL or not SUPABASE_KEY:
         raise ValueError("Could not get .env key(s)")
 
-    return create_client(SUPBASE_URL, SUPBASE_KEY)
+    return create_client(SUPABASE_URL, SUPABASE_KEY)
 
 def safe_upsert(supabase, records):
     response = supabase.table("weather_raw").upsert(records, on_conflict="date").execute()

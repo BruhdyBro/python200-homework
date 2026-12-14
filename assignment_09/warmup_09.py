@@ -17,23 +17,24 @@ from dotenv import load_dotenv
 from supabase import create_client
 
 def get_client():
-    try:
-        load_dotenv()
+    
+    load_dotenv()
 
-        SUPBASE_URL = os.getenv("SUPABASE_URL")
-        SUPBASE_KEY = os.getenv("SUPABASE_KEY")
+    SUPABASE_URL = os.getenv("SUPABASE_URL")
+    SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
-    except:
+    if not SUPABASE_URL or not SUPABASE_KEY:
         raise ValueError("Could not get .env key(s)")
 
-    return create_client(SUPBASE_URL, SUPBASE_KEY)
+    return create_client(SUPABASE_URL, SUPABASE_KEY)
 
 # Q3
 """
 Q:  What is Row Level Security (RLS), and why did you disable it on your tabels for this course? In what kind of real-world 
     application would you want to keep it enabled?
 
-A:  RLS allows you to define specific access policies for each table created on the database. In real-world applications,
+A:  RLS allows you to define specific access policies for each table created on the database. It was disabled because this 
+    project is a small one-off with no sensitive user data that needs to be hidden from others. In real-world applications,
     this would be used to hide sensitive user information where you should only see yours.
 """
 
@@ -43,9 +44,11 @@ A:  RLS allows you to define specific access policies for each table created on 
 
 # -=-=- Supabase-py CRUD -=-=-
 # Q1
+from datetime import date
+
 def insert_test_record(supabase):
     record = {
-        "date": "2026-12-14",
+        "date": date.today().isoformat(),
         "temperature_2m_max": 30,
         "temperature_2m_min": 24,
         "precipitation_sum": 0,
@@ -56,8 +59,8 @@ def insert_test_record(supabase):
     print(response)
 
 supabase_client = get_client()
-#insert_test_record(supabase_client)
-#print()
+insert_test_record(supabase_client)
+print()
 
 """
 Q:  What would happen if you ran the function twice? How would you change the call to make it safe to run multiple times?
@@ -71,11 +74,12 @@ A:  Running the function twice would return an error because the date is used as
 def get_records_by_date_range(supabase, start, end):
     response = supabase.table("weather_raw").select("*").gte("date", start).lte("date", end).execute()
 
-    for row in response.data:
-        print(row)
+    return response.data
 
 
-get_records_by_date_range(supabase_client, "2026-12-12", "2026-12-30")
+date_range = get_records_by_date_range(supabase_client, "2026-12-12", "2026-12-30")
+for day in date_range:
+    print(day)
 print()
 
 # Q3
