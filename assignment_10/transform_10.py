@@ -134,6 +134,7 @@ def make_user_message(row, good_for_running, confidence):
         f"Model prediction: {prediction_text} (confidence: {confidence:.0%})"
     )
 
+@task
 def enrich(enrichment_records, raw_records):
     SYSTEM_PROMPT = (
         "You are writing a one-sentence running recommendation for a daily weather summary app. "

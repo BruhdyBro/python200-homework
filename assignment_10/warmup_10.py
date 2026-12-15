@@ -61,9 +61,9 @@ from openai import OpenAI
 import time
 # Q2
 def call_with_retry(client, messages, max_retries=3):
-    for tries in max_retries:
+    for tries in range(max_retries):
         try:
-            return client.chat.completions.create(mode="gpt-4o-mini", messages=messages)
+            return client.chat.completions.create(model="gpt-4o-mini", messages=messages)
 
         except Exception as e:
             print("Error: failed on try", tries + 1)
