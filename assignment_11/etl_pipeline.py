@@ -139,7 +139,7 @@ def transform(raw_records: list) -> list:
     # -=- LLM Enrichment -=-
     for i, record in enumerate(enrichment_records):
 
-        raw_row = raw_records[i]
+        raw_row = to_classify[i]
         prediction_text = "good for running" if record["good_for_running"] else "not ideal for running"
         user_message = (
                 f"Date: {raw_row['date']}\n"

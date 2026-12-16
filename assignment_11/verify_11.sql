@@ -5,9 +5,9 @@ FROM weather_raw
 
 -- Q2: Enriched Table Summary
 SELECT COUNT(*) AS enriched_rows, MAX(enriched_at) AS last_enriched,
-  ROUND(100.0 * (SELECT COUNT(*) FROM weather_enriched WHERE good_for_running = true) / COUNT(*) , 0) AS percent_good
+  ROUND(100.0 * (SELECT COUNT(*) FROM weather_enriched WHERE good_for_running = true) / COUNT(*) , 1) AS percent_good
 FROM weather_enriched;
--- num_rows: 365 | most_recent: 2026-12-15 23:03:26.932266+00 | percent_good: 19
+-- num_rows: 365 | most_recent: 2026-12-15 23:03:26.932266+00 | percent_good: 18.6
 
 
 /*
